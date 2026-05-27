@@ -1,0 +1,540 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* body defined in profile.css */
+
+/* ── Nav ── */
+#view-lobby nav {
+    background: #13131a;
+    border-bottom: 1px solid #222;
+    padding: 0 28px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-logo {
+    color: #7ee8a2;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 3px;
+}
+
+.nav-subtitle {
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#status-pill {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #1a1a28;
+    color: #555;
+    transition: all 0.3s;
+}
+
+#status-pill.connected {
+    background: #0f2a1a;
+    color: #7ee8a2;
+}
+
+#status-pill.disconnected {
+    background: #2a0f0f;
+    color: #f97070;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #555;
+}
+
+.btn-back {
+    padding: 5px 14px;
+    background: transparent;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #888;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-back:hover {
+    border-color: #555;
+    color: #aaa;
+}
+
+/* ── Main layout ── */
+#view-lobby main {
+    flex: 1;
+    display: flex;
+    gap: 0;
+    overflow: hidden;
+    max-width: 1100px;
+    width: 100%;
+    margin: 32px auto;
+    padding: 0 24px;
+    align-items: flex-start;
+}
+
+/* ── Panels ── */
+#view-lobby .panel {
+    background: #13131a;
+    border: 1px solid #1e1e2e;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #1a1a2a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.panel-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #444;
+}
+
+/* ── Available Lobbies panel ── */
+#panel-browse {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.btn-create {
+    padding: 6px 14px;
+    background: #7ee8a2;
+    border: none;
+    border-radius: 6px;
+    color: #0a0a0f;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-create:hover {
+    background: #5ecf88;
+}
+
+#lobby-list {
+    padding: 12px;
+    min-height: 180px;
+}
+
+.lobby-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border: 1px solid #1e1e2e;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+    cursor: pointer;
+}
+
+.lobby-item:hover {
+    border-color: #2a2a4a;
+}
+
+.lobby-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.lobby-host {
+    font-size: 13px;
+    color: #ccc;
+}
+
+.lobby-count {
+    font-size: 11px;
+    color: #444;
+}
+
+.btn-join {
+    padding: 5px 14px;
+    background: transparent;
+    border: 1px solid #2a2a4a;
+    border-radius: 6px;
+    color: #7ee8a2;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-join:hover {
+    background: #0f2a1a;
+    border-color: #7ee8a2;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #333;
+    font-size: 13px;
+}
+
+/* ── Right column (lobby + friends stacked) ── */
+#view-lobby .right-col {
+    width: 300px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ── Current Lobby panel ── */
+#panel-lobby {
+    width: 100%;
+}
+
+#lobby-content {
+    padding: 20px;
+}
+
+.lobby-empty-msg {
+    text-align: center;
+    color: #333;
+    font-size: 13px;
+    padding: 32px 0;
+}
+
+.lobby-id {
+    font-size: 10px;
+    color: #333;
+    margin-bottom: 16px;
+    font-family: monospace;
+}
+
+#lobby-players {
+    margin-bottom: 20px;
+}
+
+.lobby-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #1a1a28;
+    font-size: 13px;
+}
+
+.lobby-player-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7ee8a2;
+    flex-shrink: 0;
+}
+
+.lobby-player-dot.host {
+    background: #f5c842;
+}
+
+.lobby-player-name {
+    flex: 1;
+    color: #ccc;
+}
+
+.lobby-player-badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #1a2a1a;
+    color: #7ee8a2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-start {
+    width: 100%;
+    padding: 12px;
+    background: #7ee8a2;
+    border: none;
+    border-radius: 8px;
+    color: #0a0a0f;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 10px;
+}
+
+.btn-start:hover:not(:disabled) {
+    background: #5ecf88;
+}
+
+.btn-start:disabled {
+    background: #1a2a1a;
+    color: #3a5a3a;
+    cursor: default;
+}
+
+.btn-leave-lobby {
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    color: #555;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-leave-lobby:hover {
+    border-color: #f97070;
+    color: #f97070;
+}
+
+.start-hint {
+    font-size: 11px;
+    color: #333;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* ── Friends panel ── */
+#panel-friends {
+    width: 100%;
+}
+
+#lobby-friends-list {
+    padding: 8px 16px 16px;
+}
+
+.friends-online-count {
+    font-size: 11px;
+    color: #7ee8a2;
+    font-weight: 600;
+}
+
+.friends-group-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #333;
+    padding: 8px 0 4px;
+}
+
+.friends-entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #1a1a24;
+}
+
+.friends-entry:last-child { border-bottom: none; }
+
+.friends-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.friends-dot.online  { background: #7ee8a2; }
+.friends-dot.offline { background: #2a2a3a; }
+
+.friends-entry-name {
+    flex: 1;
+    font-size: 13px;
+    color: #ccc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-invite-friend {
+    padding: 3px 10px;
+    background: transparent;
+    border: 1px solid #2a3a4a;
+    border-radius: 5px;
+    color: #5b9bd5;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.btn-invite-friend:hover {
+    background: #0f1f2a;
+    border-color: #5b9bd5;
+}
+
+.btn-msg-lobby {
+    padding: 3px 8px;
+    background: transparent;
+    border: 1px solid #2a2a3a;
+    border-radius: 5px;
+    color: #444;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-msg-lobby:hover {
+    border-color: #5b9bd5;
+    color: #5b9bd5;
+}
+
+.friends-empty-state {
+    padding: 20px;
+    text-align: center;
+    color: #333;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ── Invite toast (shared across views) ── */
+.invite-toast {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    background: #13131a;
+    border: 1px solid #2a3a4a;
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 300;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    min-width: 240px;
+}
+
+.invite-toast.hidden { display: none; }
+
+.invite-toast-msg {
+    font-size: 13px;
+    color: #e0e0e0;
+}
+
+.invite-toast-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-invite-accept {
+    flex: 1;
+    padding: 7px;
+    background: #2a4a2e;
+    border: 1px solid #7ee8a2;
+    border-radius: 6px;
+    color: #7ee8a2;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-invite-accept:hover { background: #3a6040; }
+
+.btn-invite-decline {
+    flex: 1;
+    padding: 7px;
+    background: transparent;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #555;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-invite-decline:hover {
+    border-color: #f97070;
+    color: #f97070;
+}
+
+/* ── Error banner ── */
+#error-banner {
+    display: none;
+    background: #2a0f0f;
+    border: 1px solid #5a1a1a;
+    color: #f97070;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 12px;
+    margin: 0 20px 12px;
+}
+
+#error-banner.show {
+    display: block;
+}
+
+/* ── Countdown overlay ── */
+#countdown-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 200;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+#countdown-overlay.show {
+    display: flex;
+}
+
+.countdown-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #444;
+}
+
+.countdown-infected {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f97070;
+}
+
+.countdown-number {
+    font-size: 96px;
+    font-weight: 900;
+    color: #7ee8a2;
+    line-height: 1;
+    font-family: monospace;
+    transition: transform 0.1s;
+}
+
+.countdown-sub {
+    font-size: 13px;
+    color: #444;
+}

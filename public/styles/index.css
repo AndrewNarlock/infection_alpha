@@ -1,0 +1,149 @@
+ *,
+ *::before,
+ *::after {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+ }
+
+ body {
+     font-family: 'Segoe UI', monospace, sans-serif;
+     background: #0a0a0f;
+     color: #e0e0e0;
+     min-height: 100vh;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+ }
+
+ .container {
+     width: 100%;
+     max-width: 420px;
+     padding: 16px;
+ }
+
+ .logo {
+     text-align: center;
+     margin-bottom: 32px;
+ }
+
+ .logo h1 {
+     font-size: 36px;
+     color: #7ee8a2;
+     letter-spacing: 4px;
+     text-transform: uppercase;
+ }
+
+ .logo p {
+     color: #555;
+     font-size: 13px;
+     margin-top: 4px;
+ }
+
+ .card {
+     background: #13131a;
+     border: 1px solid #222;
+     border-radius: 12px;
+     padding: 32px;
+ }
+
+ .tabs {
+     display: flex;
+     margin-bottom: 28px;
+     border-bottom: 1px solid #222;
+ }
+
+ .tab {
+     flex: 1;
+     padding: 10px;
+     text-align: center;
+     cursor: pointer;
+     color: #555;
+     font-size: 14px;
+     font-weight: 600;
+     letter-spacing: 1px;
+     text-transform: uppercase;
+     border-bottom: 2px solid transparent;
+     margin-bottom: -1px;
+     transition: all 0.2s;
+ }
+
+ .tab.active {
+     color: #7ee8a2;
+     border-bottom-color: #7ee8a2;
+ }
+
+ .form {
+     display: none;
+     flex-direction: column;
+     gap: 14px;
+ }
+
+ .form.active {
+     display: flex;
+ }
+
+ label {
+     font-size: 11px;
+     text-transform: uppercase;
+     letter-spacing: 1px;
+     color: #666;
+     margin-bottom: 4px;
+     display: block;
+ }
+
+ input {
+     width: 100%;
+     padding: 10px 14px;
+     background: #0d0d14;
+     border: 1px solid #2a2a3a;
+     border-radius: 6px;
+     color: #e0e0e0;
+     font-size: 14px;
+     outline: none;
+     transition: border-color 0.2s;
+ }
+
+ input:focus {
+     border-color: #7ee8a2;
+ }
+
+ button[type="submit"] {
+     width: 100%;
+     padding: 12px;
+     background: #7ee8a2;
+     color: #0a0a0f;
+     border: none;
+     border-radius: 6px;
+     font-size: 14px;
+     font-weight: 700;
+     letter-spacing: 1px;
+     text-transform: uppercase;
+     cursor: pointer;
+     margin-top: 4px;
+     transition: background 0.2s;
+ }
+
+ button[type="submit"]:hover {
+     background: #5ecf88;
+ }
+
+ button[type="submit"]:disabled {
+     background: #2a2a3a;
+     color: #555;
+     cursor: default;
+ }
+
+ .error {
+     background: #2a1010;
+     border: 1px solid #5a2020;
+     color: #f97070;
+     border-radius: 6px;
+     padding: 10px 14px;
+     font-size: 13px;
+     display: none;
+ }
+
+ .error.show {
+     display: block;
+ }

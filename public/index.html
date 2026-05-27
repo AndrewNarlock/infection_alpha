@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infected</title>
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="styles/profile.css">
+  <link rel="stylesheet" href="styles/lobby.css">
+  <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="styles/chat.css">
+  <style>
+    /* ── SPA base ── */
+    .view { display: none; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
+    .view.active { display: flex; }
+
+    /* ── Game-view overlays (moved from game.html inline styles) ── */
+    #view-game .role-badge {
+      display: none;
+      position: absolute;
+      top: 12px; left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 18px;
+      border-radius: 20px;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      z-index: 20; pointer-events: none;
+    }
+    #view-game .role-badge.infected { background: rgba(180,30,30,0.85); color: #ffaaaa; border: 1px solid #e74c3c; }
+    #view-game .role-badge.survivor { background: rgba(15,42,26,0.85); color: #7ee8a2; border: 1px solid #7ee8a2; }
+
+    .log-entry.chat { color: #a8d8ea; }
+
+    #role-reveal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.82); z-index: 100;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; pointer-events: none; transition: opacity 0.6s;
+    }
+    #role-reveal.show { display: flex; }
+    #role-reveal.fade { opacity: 0; }
+    #reveal-title { font-size: 36px; font-weight: 900; letter-spacing: 2px; font-family: monospace; }
+    #reveal-sub { font-size: 14px; color: #888; }
+
+    #game-over-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.88); z-index: 110;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px;
+    }
+    #game-over-overlay.show { display: flex; }
+    #game-over-msg { font-size: 32px; font-weight: 900; color: #e0e0e0; font-family: monospace; }
+    #game-over-sub { font-size: 14px; color: #555; }
+    .btn-return-lobby {
+      padding: 12px 32px; background: #7ee8a2; border: none; border-radius: 8px;
+      color: #0a0a0f; font-size: 14px; font-weight: 700; cursor: pointer;
+      margin-top: 8px; transition: background 0.2s;
+    }
+    .btn-return-lobby:hover { background: #5ecf88; }
+    .log-entry.infected { color: #7a2020; }
+    .infected-badge {
+      font-size: 9px; padding: 2px 6px; background: #2a0f0f; color: #e74c3c;
+      border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0;
+    }
+  </style>
+  <script type="module" src="scripts/app.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- VIEW: Login / Register                                                 -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="view-login" class="view">
+    <div class="container">
+      <div class="logo">
+        <h1>GAME</h1>
+        <p>Enter your credentials to continue</p>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <div class="tab active" id="tab-login">Login</div>
+          <div class="tab" id="tab-register">Register</div>
+        </div>
+
+        <div id="auth-error" class="error"></div>
+
+        <form id="login-form" class="form active">
+          <div>
+            <label>Email</label>
+            <input type="email" id="login-email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" id="login-btn">Login</button>
+        </form>
+
+        <form id="register-form" class="form">
+          <div>
+            <label>Username</label>
+            <input type="text" id="reg-username" placeholder="CoolPlayer123" required minlength="3" maxlength="20" />
+          </div>
+          <div>
+            <label>Email</label>
+            <input type="email" id="reg-email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label>Password</label>
+            <input type="password" id="reg-password" placeholder="Min 6 characters" required minlength="6" />
+          </div>
+          <button type="submit" id="reg-btn">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- VIEW: Profile                                                          -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="view-profile" class="view">
+    <nav>
+      <div class="nav-logo">INFECTED</div>
+      <div class="nav-right">
+        <div class="nav-user">Logged in as <span id="nav-username">...</span></div>
+        <button class="btn-logout" id="btn-logout">Logout</button>
+      </div>
+    </nav>
+
+    <main>
+      <div class="page-grid">
+
+        <!-- LEFT: Account panel -->
+        <div class="panel account-panel">
+          <div class="account-header">
+            <div class="avatar-circle" id="avatar" title="Avatar (customisation coming soon)">?</div>
+            <div class="account-fields">
+              <div class="field-row">
+                <span class="disp disp-username" id="disp-username" title="Click to edit"></span>
+                <input class="edit-input edit-username hidden" id="edit-username" type="text"
+                  autocomplete="username" />
+              </div>
+              <div class="field-row">
+                <span class="disp disp-email" id="disp-email" title="Click to edit"></span>
+                <input class="edit-input edit-email hidden" id="edit-email" type="email"
+                  autocomplete="email" />
+              </div>
+              <div class="field-row">
+                <span class="disp disp-password" id="disp-password" title="Click to change">●●●●●●●●</span>
+                <input class="edit-input edit-password hidden" id="edit-password" type="password"
+                  placeholder="New password" autocomplete="new-password" />
+              </div>
+            </div>
+          </div>
+
+          <div class="save-row hidden" id="save-row">
+            <input class="save-input" id="set-currentpassword" type="password"
+              placeholder="Current password to confirm changes" autocomplete="current-password" />
+            <button class="btn-save" id="btn-save">Save Changes</button>
+          </div>
+          <div id="settings-msg" class="settings-msg"></div>
+        </div>
+
+        <!-- RIGHT column -->
+        <div class="right-col">
+
+          <!-- Stats panel -->
+          <div class="panel stats-panel">
+            <div class="panel-label">Stats</div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-value" id="stat-wins">-</div>
+                <div class="stat-label">Survivor Wins</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="stat-games">-</div>
+                <div class="stat-label">Games Played</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="stat-infections">-</div>
+                <div class="stat-label">Players Infected</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="stat-timesinfected">-</div>
+                <div class="stat-label">Times Infected</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game panel -->
+          <div class="panel game-panel">
+            <div class="panel-label">Play</div>
+            <p class="game-hint">Join or create a lobby to start a game.</p>
+            <button class="btn-lobby" id="btn-go-lobby">Go to Lobby</button>
+            <div id="profile-error" class="profile-error"></div>
+          </div>
+
+          <!-- Friends panel -->
+          <div class="panel friends-panel">
+            <div class="panel-label">Friends</div>
+            <div class="friends-add-row">
+              <input class="friends-input" id="profile-friends-input" type="text"
+                placeholder="Username" autocomplete="off" />
+              <button class="btn-add-friend" id="btn-add-friend">Add</button>
+            </div>
+            <div id="profile-friends-msg" class="friends-msg"></div>
+            <div id="section-requests" class="friends-section hidden">
+              <div class="friends-section-label">Requests</div>
+              <div id="friends-requests"></div>
+            </div>
+            <div id="section-friends" class="friends-section">
+              <div class="friends-section-label">Friends</div>
+              <div id="profile-friends-list"><span class="friends-empty">No friends yet.</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- VIEW: Lobby                                                            -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="view-lobby" class="view">
+    <nav>
+      <div class="nav-left">
+        <div class="nav-logo">INFECTED</div>
+        <div class="nav-subtitle">Lobby</div>
+        <div id="lobby-status-pill">Connecting...</div>
+      </div>
+      <div class="nav-right">
+        <span id="lobby-nav-charname">...</span>
+        <button class="btn-back" id="btn-back-profile">← Profile</button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Available lobbies -->
+      <div class="panel" id="panel-browse">
+        <div class="panel-header">
+          <div class="panel-title">Available Lobbies</div>
+          <button class="btn-create" id="btn-create-lobby">+ Create Lobby</button>
+        </div>
+        <div id="lobby-error-banner"></div>
+        <div id="lobby-list">
+          <div class="empty-state">No open lobbies. Create one to get started.</div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="right-col">
+        <!-- Current lobby -->
+        <div class="panel" id="panel-lobby">
+          <div class="panel-header">
+            <div class="panel-title">Your Lobby</div>
+          </div>
+          <div id="lobby-content">
+            <div class="lobby-empty-msg">Join or create a lobby to get started.</div>
+          </div>
+        </div>
+
+        <!-- Friends -->
+        <div class="panel" id="panel-friends">
+          <div class="panel-header">
+            <div class="panel-title">Friends</div>
+            <div class="friends-online-count" id="lobby-friends-count"></div>
+          </div>
+          <div id="lobby-friends-list">
+            <div class="friends-empty-state">Loading...</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Countdown overlay (inside lobby view so it covers just the view) -->
+    <div id="countdown-overlay">
+      <div class="countdown-label">Game Starting</div>
+      <div class="countdown-infected" id="countdown-infected-msg"></div>
+      <div class="countdown-number" id="countdown-number">5</div>
+      <div class="countdown-sub">Get ready...</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- VIEW: Game                                                             -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="view-game" class="view">
+    <nav>
+      <div class="nav-left">
+        <div class="nav-logo">INFECTED</div>
+        <div id="game-status-pill">Connecting...</div>
+      </div>
+      <div id="game-timer" style="display:none">10:00</div>
+      <div class="nav-right">
+        Playing as <span id="game-nav-charname">...</span>
+        <button class="btn-leave" id="btn-leave-game">← Leave</button>
+      </div>
+    </nav>
+
+    <div class="game-layout">
+      <div id="canvas-wrap">
+        <div id="online-badge">0 online</div>
+        <button id="panel-toggle" title="Toggle panel">❯</button>
+        <div id="role-badge" class="role-badge"></div>
+        <canvas id="world"></canvas>
+        <div id="game-chat-overlay">
+          <div id="game-chat-log"></div>
+          <div id="game-chat-input-row" class="hidden">
+            <input id="game-chat-input" type="text" maxlength="80" autocomplete="off" placeholder="Send a message">
+          </div>
+        </div>
+      </div>
+
+      <div id="panel">
+        <div class="panel-section">
+          <div class="panel-title">Your Character</div>
+          <div class="stat-row">Name <span id="stat-name">—</span></div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-title">Players</div>
+        </div>
+        <div id="players-list"></div>
+        <div id="log-wrap"></div>
+      </div>
+    </div>
+
+    <!-- Role reveal (auto-fades) -->
+    <div id="role-reveal">
+      <div id="reveal-title"></div>
+      <div id="reveal-sub"></div>
+    </div>
+
+    <!-- Game over -->
+    <div id="game-over-overlay">
+      <div id="game-over-msg"></div>
+      <div id="game-over-sub"></div>
+      <button class="btn-return-lobby" id="btn-return-lobby">Return to Lobby</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!-- SHARED: Chat widget                                                    -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="chat-widget" class="hidden">
+    <div class="chat-widget-panel hidden" id="chat-widget-panel">
+      <div class="chat-widget-header">
+        <span id="chat-header-title">Messages</span>
+        <button class="chat-back-btn hidden" id="chat-back-btn">← Back</button>
+        <button class="chat-close-btn" id="chat-close-btn">✕</button>
+      </div>
+      <div class="chat-widget-body">
+        <div id="chat-conv-list"></div>
+        <div id="chat-thread" class="hidden">
+          <div id="chat-thread-messages"></div>
+        </div>
+      </div>
+      <div id="chat-input-row" class="chat-input-row hidden">
+        <input id="chat-input" class="chat-input" type="text" placeholder="Message..." maxlength="500" />
+        <button class="btn-chat-send" id="btn-chat-send">→</button>
+      </div>
+    </div>
+    <button class="chat-widget-btn" id="chat-toggle-btn">
+      Messages
+      <span class="chat-unread-badge hidden" id="chat-unread-badge"></span>
+    </button>
+  </div>
+
+  <!-- SHARED: Invite toast -->
+  <div id="invite-toast" class="invite-toast hidden">
+    <div id="invite-toast-msg" class="invite-toast-msg"></div>
+    <div class="invite-toast-actions">
+      <button class="btn-invite-accept" id="btn-invite-accept">Accept</button>
+      <button class="btn-invite-decline" id="btn-invite-decline">Decline</button>
+    </div>
+  </div>
+
+</body>
+
+</html>

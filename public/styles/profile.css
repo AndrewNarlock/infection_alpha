@@ -1,0 +1,487 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', monospace, sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Override body's align-items: center so the view fills full width */
+#view-profile {
+    align-self: stretch;
+}
+
+/* ── Nav ── */
+#view-profile nav {
+    background: #13131a;
+    border-bottom: 1px solid #222;
+    padding: 0 32px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.nav-logo {
+    color: #7ee8a2;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-user {
+    color: #555;
+    font-size: 13px;
+}
+
+.nav-user span { color: #aaa; }
+
+.btn-logout {
+    padding: 6px 14px;
+    background: transparent;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #666;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-logout:hover {
+    border-color: #f97070;
+    color: #f97070;
+}
+
+/* ── Main ── */
+#view-profile main {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 24px;
+    overflow-y: auto;
+}
+
+/* ── Page grid ── */
+#view-profile .page-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+    max-width: 860px;
+}
+
+#view-profile .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ── Shared panel ── */
+#view-profile .panel {
+    background: #13131a;
+    border: 1px solid #1e1e2e;
+    border-radius: 16px;
+    padding: 28px 32px;
+}
+
+#view-profile .panel-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* ── Account panel ── */
+.account-header {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.avatar-circle {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #1a2a1a;
+    border: 2px solid #2a4a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #7ee8a2;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.avatar-circle:hover { border-color: #7ee8a2; }
+
+.account-fields {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.field-row {
+    min-width: 0;
+}
+
+/* Display spans */
+.disp {
+    display: block;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.15s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.disp:hover { background: #1c1c28; }
+
+.disp-username {
+    font-size: 22px;
+    font-weight: 700;
+    color: #e0e0e0;
+    padding: 2px 6px;
+    margin-left: -6px;
+}
+
+.disp-email {
+    font-size: 13px;
+    color: #666;
+    padding: 2px 6px;
+    margin-left: -6px;
+}
+
+.disp-password {
+    font-size: 13px;
+    color: #444;
+    padding: 2px 6px;
+    margin-left: -6px;
+}
+
+/* Edit inputs */
+.edit-input {
+    width: 100%;
+    background: #0d0d14;
+    border: 1px solid #2a2a3a;
+    border-radius: 6px;
+    color: #e0e0e0;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.edit-input:focus { border-color: #7ee8a2; }
+
+.edit-username {
+    font-size: 22px;
+    font-weight: 700;
+    padding: 2px 8px;
+}
+
+.edit-email,
+.edit-password {
+    font-size: 13px;
+    padding: 4px 8px;
+}
+
+.hidden { display: none !important; }
+
+/* Save row */
+.save-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.save-input {
+    width: 100%;
+    padding: 9px 12px;
+    background: #0d0d14;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    color: #e0e0e0;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.save-input:focus { border-color: #7ee8a2; }
+
+.btn-save {
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    border: 1px solid #2a2a4a;
+    border-radius: 8px;
+    color: #aaa;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-save:hover:not(:disabled) {
+    border-color: #7ee8a2;
+    color: #7ee8a2;
+}
+
+.btn-save:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.settings-msg {
+    font-size: 12px;
+    min-height: 18px;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.settings-msg--success { color: #7ee8a2; }
+.settings-msg--error   { color: #f97070; }
+
+/* ── Stats panel ── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #7ee8a2;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ── Game panel ── */
+.game-hint {
+    font-size: 13px;
+    color: #444;
+    margin-bottom: 16px;
+}
+
+.btn-lobby {
+    width: 100%;
+    padding: 13px;
+    background: #7ee8a2;
+    border: none;
+    border-radius: 8px;
+    color: #0a0a0f;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-lobby:hover:not(:disabled) { background: #5ecf88; }
+
+.btn-lobby:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.profile-error {
+    font-size: 12px;
+    color: #f97070;
+    min-height: 18px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ── Friends panel ────────────────────────────────────────────────────────── */
+.friends-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.friends-add-row {
+    display: flex;
+    gap: 8px;
+}
+
+.friends-input {
+    flex: 1;
+    background: #111118;
+    border: 1px solid #2a2a3a;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-size: 13px;
+    padding: 7px 10px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.friends-input:focus { border-color: #5b9bd5; }
+
+.btn-add-friend {
+    background: #5b9bd5;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-add-friend:hover { background: #4a87be; }
+
+.friends-msg {
+    font-size: 12px;
+    min-height: 16px;
+}
+
+.friends-msg--success { color: #7ee8a2; }
+.friends-msg--error   { color: #f97070; }
+
+.friends-section { display: flex; flex-direction: column; gap: 6px; }
+.friends-section.hidden { display: none; }
+
+.friends-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #555;
+}
+
+.friends-empty {
+    font-size: 13px;
+    color: #444;
+}
+
+.friend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #1a1a24;
+}
+
+.friend-row:last-child { border-bottom: none; }
+
+.friend-name {
+    font-size: 13px;
+    color: #ccc;
+}
+
+.friend-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-accept {
+    background: #2a4a2e;
+    border: 1px solid #7ee8a2;
+    border-radius: 5px;
+    color: #7ee8a2;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-accept:hover { background: #3a6040; }
+
+.btn-decline {
+    background: #3a1a1a;
+    border: 1px solid #e74c3c;
+    border-radius: 5px;
+    color: #e74c3c;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-decline:hover { background: #5a2020; }
+
+.btn-remove-friend {
+    background: none;
+    border: 1px solid #333;
+    border-radius: 5px;
+    color: #555;
+    font-size: 11px;
+    padding: 3px 10px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-remove-friend:hover {
+    color: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.friend-online-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 4px;
+}
+
+.friend-online-dot.online  { background: #7ee8a2; }
+.friend-online-dot.offline { background: #2a2a3a; }
+
+.btn-msg-friend {
+    background: none;
+    border: 1px solid #2a3a4a;
+    border-radius: 5px;
+    color: #5b9bd5;
+    font-size: 11px;
+    padding: 3px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-msg-friend:hover {
+    background: #0f1f2a;
+    border-color: #5b9bd5;
+}
+
+/* invite-toast styles live in lobby.css (shared) */
